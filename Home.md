@@ -45,14 +45,14 @@ When there are errors, the program marks them with red disks.  These do not need
 
 ## Toolbox: Image importing
 
-The image importing toolbox is the interface for taking images of knot diagrams (from papers or from pencil, chalk, or whiteboard drawings) and processing them to be usable from the painting toolbox for touching up.  This mode is a large reason why KnotFolio uses raster graphics rather than vector graphics.
+The image importing toolbox is the interface for taking images of knot diagrams (from papers or from pencil, chalk, or whiteboard drawings) and processing them for the painting toolbox, where they can be touched up more.  This mode is a large reason why KnotFolio uses raster graphics rather than vector graphics.
 
 To enter the image importing toolbox, there are a few options:
 * Use the file uploading widget in the "Load image" area of the painting toolbox.
 * Drag and drop an image onto the KnotFolio window.  This image can come from the local filesystem, but it can also come from other web pages (with limited support).
 * Paste an image to KnotFolio by clicking anywhere and using the keyboard shortcut Control-V or Command-V.
 
-Due to complexities of files, securities, and web browsers, there is no guarantee these features will all work.  The fancier methods are provided only in a best-effort capacity.
+Due to complexities of files, cross-origin security concerns, and web browsers, there is no guarantee these features will all work.  The fancier methods are provided only in a best-effort capacity.
 
 Once you choose good settings, click the "Accept" button to go to the painting toolbox.
 
