@@ -76,3 +76,45 @@ You should choose a setting where the line is reasonably solid without holes, an
 This came from the following whiteboard drawing:
 
 ![Whiteboard drawing](https://raw.githubusercontent.com/kmill/knotfolio/master/wiki_img/good_settings_orig.jpg)
+
+
+## Toolbox: Diagrams
+
+The result of "Convert to diagram" in the painting toolbox is a diagram, which is internally represented as a combinatorial planar map with vertices of degrees 2 and 4.
+
+**Tip:** this is a good time to make sure the recognized diagram matches the picture.  Sometimes it will come up with a surprising, yet valid, interpretation!
+
+Modification tools:
+* _Change crossing type_. Click on a crossing to change which strand goes over.
+* _Toggle component orientation_. Click on a component to reverse its orientation.
+* _Delete component_. Click on a component to delete it.
+* _Recolor component_.  Click on a component to give it a particular color.
+* _Mirror_. Change all crossing types in the diagram.
+* _Invert_. Reverse the orientations of each component in the diagram.
+* _Make alternating_.  Change some crossing types so that the result is an alternating diagram.
+* _Auto-color_. Give each component its own color. (If there are more than 16 components, colors will be reused.)
+
+The "Convert to drawing" button makes a best-effort attempt to take the diagram back to the painting toolbox.  There is currently no guarantee that "Convert to diagram" will give the diagram back, unfortunately.
+
+**Warning:** This is alpha software.  Take special care that the diagram looks reasonable.  This should not be the case anymore, but there was a time when it occasionally let lines cross and give non-classical virtual knots!
+
+**Note:** At some point there will be isotopy tools for smoothing out the diagram and performing Reidemeister moves and also tools for operations like 1/n Dehn surgery and constructing cablings.
+
+### Diagram information
+
+The program gives:
+* the crossing number of the diagram (note: this is merely an upper bound for the crossing number)
+* the writhe, which is the linking number with the blackboard-framed pushoff
+* the linking matrix, which gives linking numbers between each colored sublink of the diagram, where the diagonal is the writhe of that colored sublink
+* a PD in a form suitable for KnotTheory or SnapPy
+* the Kauffman bracket of the diagram
+
+### Identification
+
+By using the crossing number, Jones polynomial, and Alexander polynomial, the program consults the KnotInfo and LinkInfo databases to give some guesses for what link it is.  Clicking on a candidate brings you to the Knot Atlas entry for the link, if one exists.
+
+### Invariants
+
+* The Jones polynomial is calculated using an expansion in the Temperley-Lieb category.  This uses the minimal-frontier heuristic from the Knot Atlas, and this is fast enough that it does not appear to be worth considering planar separators.
+* The sequence of Alexander polynomials are calculated by (1) computing the Wirtinger presentation, (2) naively simplifying it as much as possible, (3) computing a presentation matrix of the Alexander module using a "total derivative" version of Fox calculus, (4) calculating the GCD of successive elementary ideals until the GCD is 1.  **Warning:** The implementation of GCDs easily causes JavaScript's integer type to overflow, which, if detected, causes the program to display an error; at some point we will switch to using the bigint type.
+* The Alexander module presentation matrix is a not-too-simplified presentation matrix whose cokernel is the Alexander module.
