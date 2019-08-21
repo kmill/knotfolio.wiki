@@ -42,3 +42,37 @@ When there are errors, the program marks them with red disks.  These do not need
 **Tip:** Sometimes the error is that a spur was a little too long.  Since 1 pixel is removed from endpoints each time, you might be able to just click "Convert to diagram" again.
 
 **Tip:** Morphological thinning preserves the homotopy type of each region.  This means any small 1 pixel holes in a line are going to cause the program to mark the junctions they will create as errors.  Usually, you can just erase the offending region and click "Convert to diagram" (no need to redraw the line).
+
+## Toolbox: Image importing
+
+The image importing toolbox is the interface for taking images of knot diagrams (from papers or from pencil, chalk, or whiteboard drawings) and processing them to be usable from the painting toolbox for touching up.  This mode is a large reason why KnotFolio uses raster graphics rather than vector graphics.
+
+To enter the image importing toolbox, there are a few options:
+* Use the file uploading widget in the "Load image" area of the painting toolbox.
+* Drag and drop an image onto the KnotFolio window.  This image can come from the local filesystem, but it can also come from other web pages (with limited support).
+* Paste an image to KnotFolio by clicking anywhere and using the keyboard shortcut Control-V or Command-V.
+
+Due to complexities of files, securities, and web browsers, there is no guarantee these features will all work.  The fancier methods are provided only in a best-effort capacity.
+
+Once you choose good settings, click the "Accept" button to go to the painting toolbox.
+
+### What do the image settings do?
+
+The most important part is cropping and moving, which are the two tools in the toolbox.
+* _Crop image_. This selects a portion of the imported image that will actually be used.
+* _Move image_. This lets you translate the cropped portion of the image into the usable area of the canvas. _Shortcut: right click and drag._
+
+Then there are the sliders and check boxes:
+* _Scaling_. It helps "Convert to diagram" to have lines that are not too thick, so it is worth scaling the image down. _Shortcut: middle mouse wheel, or however you might scroll on your computer._
+* _Invert colors_. If the knot is chalk on a blackboard, check this box.
+* _Blur_. This selects a blur radius, which is useful for removing noise or holes in lines.
+* _Adaptive radius_.  This is the size of the area used to estimate the local lighting conditions for thresholding.
+* _Threshold_.  This chooses the value with respect to the estimated local lighting conditions for what counts as the knot and what counts as the background.
+
+You should choose a setting where the line is reasonably solid without holes, and where the background speckles are either non-existent or small.  It is OK if the lines have gaps, but one should avoid having gaps on the overstrands at crossings.  This is an example of a good choice of settings:
+
+![Good settings](https://raw.githubusercontent.com/kmill/knotfolio/master/wiki_img/good_settings.png)
+
+This came from the following whiteboard drawing:
+
+![Whiteboard drawing](https://raw.githubusercontent.com/kmill/knotfolio/master/wiki_img/good_settings_orig.jpg)
