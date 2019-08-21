@@ -85,10 +85,10 @@ The result of "Convert to diagram" in the painting toolbox is a diagram, which i
 **Tip:** this is a good time to make sure the recognized diagram matches the picture.  Sometimes it will come up with a surprising yet valid interpretation!
 
 Modification tools:
-* _Change crossing type_. Click on a crossing to change which strand goes over.
+* _Change crossing type_. Click on a crossing to change which strand is the overstrand.
 * _Toggle component orientation_. Click on a component to reverse its orientation.
 * _Delete component_. Click on a component to delete it.
-* _Recolor component_.  Click on a component to give it a particular color.
+* _Recolor component to color X_.  Click on a component to give it a particular color.
 * _Mirror_. Change all crossing types in the diagram.
 * _Invert_. Reverse the orientations of each component in the diagram.
 * _Make alternating_.  Change some crossing types so that the result is an alternating diagram.
@@ -118,3 +118,7 @@ By using the crossing number, Jones polynomial, and Alexander polynomial, the pr
 * The Jones polynomial is calculated using an expansion in the Temperley-Lieb category.  This uses the minimal-frontier heuristic from the Knot Atlas, and this is fast enough that it does not appear to be worth considering planar separators.
 * The sequence of Alexander polynomials are calculated by (1) computing the Wirtinger presentation, (2) naively simplifying it as much as possible, (3) computing a presentation matrix of the Alexander module using a "total derivative" version of Fox calculus, (4) calculating the GCD of successive elementary ideals until the GCD is 1.  In the convention of the program, Δ<sup>0</sup> is the first Alexander polynomial.  Higher Alexander polynomials that are 1 are not listed.  **Warning:** The implementation of GCDs easily causes JavaScript's integer type to overflow, which, if detected, causes the program to display an error; at some point we will switch to using the bigint type.
 * The Alexander module presentation matrix is a not-too-simplified presentation matrix whose cokernel is the Alexander module.
+
+Notes:
+* The Jones and Alexander polynomials are not actually enough to determine a knot.  We will at some point compute the HOMFLY polynomial as well.
+* The way Alexander polynomials are implemented should make it straightforward to also calculate multivariable Alexander polynomials, where the colors of the components gives the variable assignments.  All that is needed is an implementation of multivariable Laurent polynomials with integer coefficients, and, importantly, the ability to compute GCDs of such polynomials.
