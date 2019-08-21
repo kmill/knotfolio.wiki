@@ -82,7 +82,7 @@ This came from the following whiteboard drawing:
 
 The result of "Convert to diagram" in the painting toolbox is a diagram, which is internally represented as a combinatorial planar map with vertices of degrees 2 and 4.
 
-**Tip:** this is a good time to make sure the recognized diagram matches the picture.  Sometimes it will come up with a surprising, yet valid, interpretation!
+**Tip:** this is a good time to make sure the recognized diagram matches the picture.  Sometimes it will come up with a surprising yet valid interpretation!
 
 Modification tools:
 * _Change crossing type_. Click on a crossing to change which strand goes over.
