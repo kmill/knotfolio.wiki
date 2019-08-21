@@ -69,7 +69,7 @@ Then there are the sliders and check boxes:
 * _Adaptive radius_.  This is the size of the area used to estimate the local lighting conditions for thresholding.
 * _Threshold_.  This chooses the value with respect to the estimated local lighting conditions for what counts as the knot and what counts as the background.
 
-You should choose a setting where the line is reasonably solid without holes, and where the background speckles are either non-existent or small.  It is OK if the lines have gaps, but one should avoid having gaps on the overstrands at crossings.  This is an example of a good choice of settings:
+You should choose a setting where the line is reasonably solid without holes, and where the background speckles are either non-existent or small.  It is OK if the lines have gaps, but one should avoid having gaps on the overstrands at crossings.  This is an example of an OK choice of settings, despite the small gap in the overstrand in the lower right:
 
 ![Good settings](https://raw.githubusercontent.com/kmill/knotfolio/master/wiki_img/good_settings.png)
 
